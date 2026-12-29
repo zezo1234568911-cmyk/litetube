@@ -186,7 +186,7 @@
 <div class="grid" id="videoGrid"></div>
 
 <script>
-  const YT_DOMAIN = "https://youtube.com";
+  const YT_DOMAIN = "https://youtube-nocookie.com";
   const IMG_DOMAIN = "https://ytimg.com";
 
   const API_SERVERS = [
@@ -276,7 +276,7 @@
           .map(item => {
             let id = item.videoId || "";
             if (!id && item.url) {
-              id = extractVideoId(YT_DOMAIN + item.url) || "";
+              id = extractVideoId("https://youtube.com" + item.url) || "";
             }
             return {
               id: id,
